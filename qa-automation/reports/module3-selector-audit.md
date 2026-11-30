@@ -31,6 +31,8 @@
 | Введені дані | `goit@gmail.com` і тестовий неправильний пароль |
 | Сповіщення | `UnauthorizedError`, спливне, у правому верхньому куті |
 | Селектор тосту | `$$('.Toastify__toast--error')` |
+| Стабільний атрибут тосту | `[role="alert"]` |
+| Селектор за атрибутом і типом помилки | `.Toastify__toast--error[role="alert"]` |
 | Унікальність | `.length` → `1` |
 | Console | 1 червоний запис: `POST http://localhost:4040/api/auth/login 401 (Unauthorized)`; жовтих записів немає |
 | Network | `POST http://localhost:4040/api/auth/login` → `401 Unauthorized`, приблизно `105 мс` |
@@ -47,7 +49,7 @@
 | Елемент одразу після чекбокса | `input[type="checkbox"] + span` | 1 |
 | `:checked` до кліку | `#terms:checked` | 0 |
 | `:checked` після кліку | `#terms:checked` | 1 |
-| Неактивні кнопки на головній | `button:disabled` | 2 |
+| Неактивні кнопки на головній | `button:disabled` | 2: `Reset filters` і стрілка попередньої сторінки `previous page` |
 | Неактивна кнопка попередньої сторінки | `button[aria-label="previous page"]:disabled` | 1 |
 
 ## Крок 6: Підсумкова таблиця локаторів
