@@ -1,0 +1,64 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('Вхід у Tasteorama', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('http://localhost:5173/auth/login');
+  });
+
+  test('успішний вхід переводить на головну сторінку', async ({ page }) => {
+    const emailField = page.locator('#email');
+    const passwordField = page.locator('#password');
+    const submitButton = page.locator('button[type="submit"]');
+
+    await emailField.fill('goit@gmail.com');
+    await passwordField.fill('Foodies2025!');
+    await submitButton.click();
+
+    await expect(page).toHaveURL('http://localhost:5173/');
+  });
+  
+  test('неправильний пароль показує помилку і не переводить на головну', async ({ page }) => {
+  const emailField = page.locator('#email');
+  const passwordField = page.locator('#password');
+  const submitButton = page.locator('button[type="submit"]');
+  const errorToast = page.locator('.Toastify__toast--error[role="alert"]');
+
+  await emailField.fill('goit@gmail.com');
+  await passwordField.fill('WrongPassword123');
+  await submitButton.click();
+
+  // Перевіряємо частину тексту, бо сповіщення може містити додаткові деталі.
+  await expect(errorToast).toContainText('UnauthorizedError');
+  await expect(page).toHaveURL('http://localhost:5173/auth/login');
+  });
+});
+test.describe('Список рецептів', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('http://localhost:5173/');
+  });
+
+  test('перша картка списку рецептів видима', async ({ page }) => {
+    const recipeCards = page.locator('article');
+
+    await expect(recipeCards).not.toHaveCount(0);
+
+    // Позиція законна, бо вимога стосується саме першої картки.
+    await expect(recipeCards.first()).toBeVisible();
+  });
+  test('вибір категорії активує кнопку скидання фільтрів', async ({ page }) => {
+  await page.getByRole('button', { name: 'Filters' }).click();
+
+  const filtersModal = page.getByRole('dialog');
+  const categoryFilter = filtersModal
+    .getByTestId('Category dropdown filter')
+    .getByText('Category', { exact: true });
+  const resetFiltersButton = filtersModal.getByRole('button', { name: 'Reset filters' });
+
+  await expect(resetFiltersButton).toBeDisabled();
+
+  await categoryFilter.click();
+  await filtersModal.getByText('Beef', { exact: true }).click();
+
+  await expect(resetFiltersButton).toBeEnabled();
+});
+});
