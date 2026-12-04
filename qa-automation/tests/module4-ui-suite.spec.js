@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Вхід у Tasteorama', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('http://localhost:5173/auth/login');
+    await page.goto('http://localhost:5173/auth/login'); // хочу чітко розуміти що це за посилання тому свідомо повністю додала
   });
 
   test('успішний вхід переводить на головну сторінку', async ({ page }) => {
@@ -10,8 +10,8 @@ test.describe('Вхід у Tasteorama', () => {
     const passwordField = page.locator('#password');
     const submitButton = page.locator('button[type="submit"]');
 
-    await emailField.fill('goit@gmail.com');
-    await passwordField.fill('Foodies2025!');
+    await emailField.fill(process.env.TEST_EMAIL);
+    await passwordField.fill(process.env.TEST_PASSWORD);
     await submitButton.click();
 
     await expect(page).toHaveURL('http://localhost:5173/');
@@ -21,10 +21,9 @@ test.describe('Вхід у Tasteorama', () => {
   const emailField = page.locator('#email');
   const passwordField = page.locator('#password');
   const submitButton = page.locator('button[type="submit"]');
-  const errorToast = page.locator('.Toastify__toast--error[role="alert"]');
-
-  await emailField.fill('goit@gmail.com');
-  await passwordField.fill('WrongPassword123');
+  const errorToast = page.getByRole('alert');
+  await emailField.fill(process.env.TEST_EMAIL);
+    await passwordField.fill('WrongPassword123');
   await submitButton.click();
 
   // Перевіряємо частину тексту, бо сповіщення може містити додаткові деталі.
@@ -34,6 +33,7 @@ test.describe('Вхід у Tasteorama', () => {
 });
 test.describe('Список рецептів', () => {
   test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('http://localhost:5173/');
   });
 
@@ -46,19 +46,20 @@ test.describe('Список рецептів', () => {
     await expect(recipeCards.first()).toBeVisible();
   });
   test('вибір категорії активує кнопку скидання фільтрів', async ({ page }) => {
-  await page.getByRole('button', { name: 'Filters' }).click();
+    const categoryFilter = page
+  .getByTestId('Category dropdown filter')
+  .getByText('Category', { exact: true });
+    const resetFiltersButton = page.getByRole('button', {
+      name: 'Reset filters',
+      exact: true,
+    });
 
-  const filtersModal = page.getByRole('dialog');
-  const categoryFilter = filtersModal
-    .getByTestId('Category dropdown filter')
-    .getByText('Category', { exact: true });
-  const resetFiltersButton = filtersModal.getByRole('button', { name: 'Reset filters' });
+    // // Фільтр категорій знаходжу за data-testid контейнера та видимим текстом Category, кнопку — за роллю й назвою Reset filters.
+    await expect(resetFiltersButton).toBeDisabled();
 
-  await expect(resetFiltersButton).toBeDisabled();
+    await categoryFilter.click();
+    await page.getByText('Beef', { exact: true }).click();
 
-  await categoryFilter.click();
-  await filtersModal.getByText('Beef', { exact: true }).click();
-
-  await expect(resetFiltersButton).toBeEnabled();
-});
+    await expect(resetFiltersButton).toBeEnabled();
+  });
 });
