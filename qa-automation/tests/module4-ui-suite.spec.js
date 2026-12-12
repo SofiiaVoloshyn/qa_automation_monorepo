@@ -5,27 +5,6 @@
 //     await page.goto('http://localhost:5173/auth/login'); // хочу чітко розуміти що це за посилання тому свідомо повністю додала
 //   });
 
-//   test('успішний вхід переводить на головну сторінку', async ({ page }) => {
-//     const emailField = page.locator('#email');
-//     const passwordField = page.locator('#password');
-//     const submitButton = page.locator('button[type="submit"]');
-
-//     await emailField.fill(process.env.TEST_EMAIL);
-//     await passwordField.fill(process.env.TEST_PASSWORD);
-//     await submitButton.click();
-
-//     await expect(page).toHaveURL('http://localhost:5173/');
-//   });
-  
-//   test('неправильний пароль показує помилку і не переводить на головну', async ({ page }) => {
-//   const emailField = page.locator('#email');
-//   const passwordField = page.locator('#password');
-//   const submitButton = page.locator('button[type="submit"]');
-//   const errorToast = page.getByRole('alert');
-//   await emailField.fill(process.env.TEST_EMAIL);
-//     await passwordField.fill('WrongPassword123');
-//   await submitButton.click();
-
 //   // Перевіряємо частину тексту, бо сповіщення може містити додаткові деталі.
 //   await expect(errorToast).toContainText('UnauthorizedError');
 //   await expect(page).toHaveURL('http://localhost:5173/auth/login');
