@@ -3,6 +3,7 @@ export class LoginPage {
   #passwordInput;
   #loginButton;
 
+  /** @param {import('@playwright/test').Page} page */
   constructor(page) {
     this.page = page;
     this.#emailInput = page.locator('#email');
@@ -15,6 +16,7 @@ export class LoginPage {
     await this.page.goto('http://localhost:5173/auth/login');
   }
 
+  /** @param {string} email @param {string} password */
   async login(email, password) {
     await this.#emailInput.fill(email);
     await this.#passwordInput.fill(password);

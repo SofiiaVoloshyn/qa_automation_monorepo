@@ -1,7 +1,16 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pageObjects/LoginPage.js';
 import { generateTestUser } from '../helpers/testData.js';
+
+/** @param {string} name */
+function requiredEnv(name) {
+  const value = process.env[name];
+  if (!value) throw new Error(`Задайте змінну середовища ${name}`);
+  return value;
+}
+
 test.describe('Вхід у Tasteorama (Page Object)', () => {
+  /** @type {LoginPage} */
   let loginPage;
 
   test.beforeEach(async ({ page }) => {
@@ -12,13 +21,13 @@ test.describe('Вхід у Tasteorama (Page Object)', () => {
   test('успішний вхід переводить на головну сторінку', async ({ page }) => {
     await Promise.all([
       page.waitForResponse((res) => res.url().includes('/auth/login')),
-      loginPage.login(process.env.TEST_EMAIL, process.env.TEST_PASSWORD),
+      loginPage.login(requiredEnv('TEST_EMAIL'), requiredEnv('TEST_PASSWORD')),
     ]);
     await expect(page).toHaveURL('http://localhost:5173/');
   });
 
   test('неправильний пароль показує помилку і не переводить на головну', async ({ page }) => {
-    await loginPage.login(process.env.TEST_EMAIL, 'wrong-password');
+    await loginPage.login(requiredEnv('TEST_EMAIL'), 'wrong-password');
 
     await expect(loginPage.errorMessage).toBeVisible();
 await expect(page).toHaveURL('http://localhost:5173/auth/login');
