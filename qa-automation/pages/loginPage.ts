@@ -1,21 +1,27 @@
-import type { Locator, Page } from '@playwright/test';
+import {Page, Locator} from '@playwright/test'
 
-export class LoginPage {
-  private readonly page: Page;
-  private readonly emailInput: Locator;
-  private readonly passwordInput: Locator;
-  private readonly loginButton: Locator;
+interface loginPageInterface {
+  emailInput: string;
+  password: string;
+  loginButton: string;
+  page: Page;
+  login(email: string, password: string): Promise<void>
+}
 
+export class LoginPage implements loginPageInterface {
+  emailInput = '#email';
+  password = '#password';
+  loginButton = 'button[type="submit"]';
+  page: Page
+  /** @param {import('@playwright/test').Page} page */
   constructor(page: Page) {
     this.page = page;
-    this.emailInput = page.locator('#email');
-    this.passwordInput = page.locator('#password');
-    this.loginButton = page.locator('button[type="submit"]');
   }
 
+  /** @param {string} email @param {string} password */
   async login(email: string, password: string): Promise<void> {
-    await this.emailInput.fill(email);
-    await this.passwordInput.fill(password);
-    await this.loginButton.click();
+    await this.page.fill(this.emailInput, email);
+    await this.page.fill(this.password, password);
+    await this.page.click(this.loginButton);
   }
 }
