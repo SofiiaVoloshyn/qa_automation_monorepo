@@ -1,17 +1,16 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pageObjects/LoginPage.js';
+import { LoginPage } from '../pageObjects/LoginPage';
 import { generateTestUser } from '../helpers/testData.js';
 
+
 /** @param {string} name */
-function requiredEnv(name) {
+function requiredEnv(name: string): string {
   const value = process.env[name];
   if (!value) throw new Error(`Задайте змінну середовища ${name}`);
   return value;
 }
-
 test.describe('Вхід у Tasteorama (Page Object)', () => {
-  /** @type {LoginPage} */
-  let loginPage;
+  let loginPage: LoginPage;
 
   test.beforeEach(async ({ page }) => {
     loginPage = new LoginPage(page);

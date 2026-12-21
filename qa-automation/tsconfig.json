@@ -10,5 +10,6 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["tests/**/*.js", "tests/**/*.ts", "pages/**/*.js", "pageObjects/**/*.js", "helpers/**/*.js", "pages/loginPage.ts"]
+  "include": ["tests/**/*.js", "tests/**/*.ts", "pages/**/*.js", "pageObjects/**/*.js", "helpers/**/*.js", "pages/loginPage.ts", "helpers/testData.ts", "pageObjects/LoginPage.ts", "data/**/*.ts",
+"helpers/**/*.ts", "types/**/*.ts", "pageObjects/**/*.ts"]
 }
