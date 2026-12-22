@@ -1,10 +1,11 @@
 import { test, expect} from '@playwright/test';
-import { LoginPage } from '../pages/loginPage';
+import { LoginPage } from '../pageObjects/LoginPage';
+import { DEFAULT_USER } from '../data/test-user';
 
     test('Classes demo', async ({ page }) => {
     const loginPage = new LoginPage(page);
 
-    await page.goto('http://localhost:5173/auth/login');
-    await loginPage.login('goit@gmail.com', 'Foodies2025!');
+    await loginPage.open();
+    await loginPage.login(DEFAULT_USER.email, DEFAULT_USER.password);
     await expect(page.getByRole('article').first()).toBeVisible();
 })

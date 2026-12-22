@@ -1,14 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pageObjects/LoginPage';
-import { generateTestUser } from '../helpers/testData.js';
+import { generateTestUser } from '../helpers/testData';
+import { DEFAULT_USER } from '../data/test-user';
 
 
-/** @param {string} name */
-function requiredEnv(name: string): string {
-  const value = process.env[name];
-  if (!value) throw new Error(`Задайте змінну середовища ${name}`);
-  return value;
-}
 test.describe('Вхід у Tasteorama (Page Object)', () => {
   let loginPage: LoginPage;
 
@@ -20,16 +15,16 @@ test.describe('Вхід у Tasteorama (Page Object)', () => {
   test('успішний вхід переводить на головну сторінку', async ({ page }) => {
     await Promise.all([
       page.waitForResponse((res) => res.url().includes('/auth/login')),
-      loginPage.login(requiredEnv('TEST_EMAIL'), requiredEnv('TEST_PASSWORD')),
+      loginPage.login(DEFAULT_USER.email, DEFAULT_USER.password),
     ]);
-    await expect(page).toHaveURL('http://localhost:5173/');
+    await expect(page).toHaveURL('/');
   });
 
   test('неправильний пароль показує помилку і не переводить на головну', async ({ page }) => {
-    await loginPage.login(requiredEnv('TEST_EMAIL'), 'wrong-password');
+    await loginPage.login(DEFAULT_USER.email, 'wrong-password');
 
     await expect(loginPage.errorMessage).toBeVisible();
-await expect(page).toHaveURL('http://localhost:5173/auth/login');
+await expect(page).toHaveURL('/auth/login');
   });
     });
   test.describe('Перевірка хелпера generateTestUser', () => {
@@ -69,6 +64,6 @@ test.describe('Вхід неіснуючого користувача', () => {
     await loginPage.login(nonExistentUser.email, nonExistentUser.password);
 
     await expect(loginPage.errorMessage).toBeVisible();
-    await expect(page).toHaveURL('http://localhost:5173/auth/login');
+    await expect(page).toHaveURL('/auth/login');
   });
 });
