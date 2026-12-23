@@ -1,8 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pageObjects/LoginPage';
-import { generateTestUser } from '../helpers/testData';
 import { DEFAULT_USER } from '../data/test-user';
-
+import { generateTestUser } from '../helpers/testData';
+import { LoginPage } from '../pageObjects/LoginPage';
 
 test.describe('Вхід у Tasteorama (Page Object)', () => {
   let loginPage: LoginPage;
@@ -17,6 +16,7 @@ test.describe('Вхід у Tasteorama (Page Object)', () => {
       page.waitForResponse((res) => res.url().includes('/auth/login')),
       loginPage.login(DEFAULT_USER.email, DEFAULT_USER.password),
     ]);
+
     await expect(page).toHaveURL('/');
   });
 
@@ -24,10 +24,11 @@ test.describe('Вхід у Tasteorama (Page Object)', () => {
     await loginPage.login(DEFAULT_USER.email, 'wrong-password');
 
     await expect(loginPage.errorMessage).toBeVisible();
-await expect(page).toHaveURL('/auth/login');
+    await expect(page).toHaveURL('/auth/login');
   });
-    });
-  test.describe('Перевірка хелпера generateTestUser', () => {
+});
+
+test.describe('Перевірка хелпера generateTestUser', () => {
   test('повертає обʼєкт з очікуваною формою', () => {
     const testUser = generateTestUser();
     const keys = Object.keys(testUser);
